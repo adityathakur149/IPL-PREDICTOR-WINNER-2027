@@ -70,9 +70,9 @@ docker compose up --build
 
 ## Outputs
 
-- `data/ipl_matches_real_features_2008_2025.csv` — leakage-safe match features
+- `data/ipl_matches_real_features_2008_2026.csv` — leakage-safe match features
 - `data/ipl_team_profiles_2027_real.csv` — per-team season profiles
-- `data/ipl_h2h_real_2025.csv` — head-to-head matrix
+- `data/ipl_h2h_real_2026.csv` — head-to-head matrix
 - `models/match_outcome_model.joblib` — calibrated ensemble model
 - `outputs/model_metrics.json` — final model metrics
 - `outputs/model_method_comparison.json` — per-method walk-forward accuracy
@@ -80,6 +80,6 @@ docker compose up --build
 
 ## Notes
 
-- Training data is real IPL match data up to 2025 (no 2026/2027 leakage).
+- Training data is real IPL match data up to 2026 (no 2027 leakage).
 - Source: https://cricsheet.org/downloads/
 - Windows users: if `pandas` fails to import with a DLL error, Windows SmartApp Control is blocking `pandas._libs.arrays`. Run PowerShell as Administrator and add an exclusion for the venv, or disable SmartApp Control temporarily.

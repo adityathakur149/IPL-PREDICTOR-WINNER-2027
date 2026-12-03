@@ -20,9 +20,9 @@ CRICSHEET_URL = "https://cricsheet.org/downloads/ipl_json.zip"
 ZIP_PATH = DATA_DIR / "ipl_json.zip"
 EXTRACT_DIR = DATA_DIR / "ipl_json"
 
-MATCHES_OUT = DATA_DIR / "ipl_matches_real_features_2008_2025.csv"
+MATCHES_OUT = DATA_DIR / "ipl_matches_real_features_2008_2026.csv"
 TEAM_PROFILES_OUT = DATA_DIR / "ipl_team_profiles_2027_real.csv"
-H2H_OUT = DATA_DIR / "ipl_h2h_real_2025.csv"
+H2H_OUT = DATA_DIR / "ipl_h2h_real_2026.csv"
 
 
 def download_data():

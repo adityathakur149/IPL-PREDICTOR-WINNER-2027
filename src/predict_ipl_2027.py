@@ -126,7 +126,7 @@ def main():
 
     model, le, classes, features = load_model()
     team_stats = pd.read_csv(TEAM_PROFILES_PATH)
-    h2h_df = pd.read_csv(DATA_DIR / "ipl_h2h_real_2025.csv")
+    h2h_df = pd.read_csv(DATA_DIR / "ipl_h2h_real_2026.csv")
 
     rng = np.random.default_rng(42)
     wins = {t: 0 for t in IPL_2027_TEAMS}
