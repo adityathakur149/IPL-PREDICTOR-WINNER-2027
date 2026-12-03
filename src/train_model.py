@@ -118,10 +118,14 @@ def train_ensemble(df):
     y_proba = calibrated.predict_proba(X)
     y_pred_labels = le.inverse_transform(y_pred)
 
-    from sklearn.metrics import accuracy_score, log_loss, brier_score_loss
+    from sklearn.metrics import accuracy_score, log_loss, brier_score_loss, roc_auc_score
     acc = accuracy_score(y, y_pred_labels)
     ll = log_loss(y, y_proba, labels=le.classes_)
     brier = brier_score_loss((y == y_pred_labels).astype(int), y_proba.max(axis=1))
+    try:
+        auc = roc_auc_score(y, y_proba, labels=le.classes_, multi_class="ovr")
+    except Exception:
+        auc = 0.0
 
     model_data = {
         "model": calibrated,
@@ -133,7 +137,7 @@ def train_ensemble(df):
     print(f"[model] Saved ensemble to {MODEL_PATH}")
     print(f"[model] Full-data accuracy: {acc:.4f}, log_loss: {ll:.4f}, brier: {brier:.4f}")
 
-    return model_data, {"accuracy": round(acc, 4), "log_loss": round(ll, 4), "brier_score": round(brier, 4)}
+    return model_data, {"accuracy": round(acc, 4), "log_loss": round(ll, 4), "brier_score": round(brier, 4), "roc_auc": round(float(auc), 4)}
 
 
 def main():

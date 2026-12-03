@@ -1,128 +1,278 @@
-"""Streamlit dashboard for IPL 2027 title prediction."""
+from __future__ import annotations
 
-import plotly.express as px
-import plotly.graph_objects as go
-import streamlit as st
+import json
+import subprocess
+import sys
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parents[3]
-DATA_DIR = BASE_DIR / "data"
-OUTPUT_DIR = BASE_DIR / "outputs"
-
-st.set_page_config(page_title="IPL 2027 Winner Predictor", page_icon=":cricket:", layout="wide")
-
-st.title(":cricket: IPL 2027 Winner Predictor")
-st.markdown("Monte Carlo simulation of the IPL 2027 season with an ensemble ML match-outcome model.")
-
-# Load outputs
-odds_path = OUTPUT_DIR / "ipl_2027_winner_probabilities.csv"
-metrics_path = OUTPUT_DIR / "model_metrics.json"
-comparison_path = OUTPUT_DIR / "model_method_comparison.json"
-
-if not odds_path.exists():
-    st.warning("Run `python src/predict_ipl_2027.py --simulations 5000` to generate predictions first.")
-    st.stop()
-
-odds_df = __import__("pandas").read_csv(odds_path)
-
-# ---- Title odds chart ----
-st.subheader(":trophy: IPL 2027 Title Odds")
-
-fig = go.Figure()
-fig.add_trace(go.Bar(
-    x=odds_df["team"],
-    y=odds_df["winner_probability"],
-    marker_color=["#FF6B6B" if i == 0 else "#4ECDC4" for i in range(len(odds_df))],
-    text=[f"{p:.1%}" for p in odds_df["winner_probability"]],
-    textposition="outside",
-))
-fig.update_layout(
-    xaxis_title="Team",
-    yaxis_title="Title Win Probability",
-    yaxis_tickformat=".0%",
-    height=400,
-    showlegend=False,
-    margin=dict(l=20, r=20, t=40, b=20),
-)
-st.plotly_chart(fig, use_container_width=True)
-
-# ---- Ranking table ----
-st.subheader(":bar_chart: Full Ranking")
-odds_df_display = odds_df.copy()
-odds_df_display["winner_probability"] = odds_df_display["winner_probability"].apply(lambda x: f"{x:.1%}")
-odds_df_display.columns = ["Team", "Title Probability"]
-odds_df_display.index = range(1, len(odds_df_display) + 1)
-st.table(odds_df_display)
-
-# ---- Model metrics ----
-st.divider()
-st.subheader(":microscope: Model Metrics")
-
-if metrics_path.exists():
-    import json
-    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Accuracy", f"{metrics.get('accuracy', 'N/A')}")
-    col2.metric("Log Loss", f"{metrics.get('log_loss', 'N/A')}")
-    col3.metric("Brier Score", f"{metrics.get('brier_score', 'N/A')}")
-
-if comparison_path.exists():
-    import json
-    comparison = json.loads(comparison_path.read_text(encoding="utf-8"))
-    methods = list(comparison.keys())
-    avg_accs = [comparison[m].get("avg_accuracy", 0) for m in methods]
-
-    fig2 = px.bar(
-        x=methods,
-        y=avg_accs,
-        labels={"x": "Method", "y": "Avg. Accuracy"},
-        title="Walk-Forward Validation: Average Accuracy by Method",
-        color=avg_accs,
-        color_continuous_scale="Viridis",
-    )
-    fig2.update_layout(height=350, showlegend=False)
-    st.plotly_chart(fig2, use_container_width=True)
-
-# ---- Match predictor ----
-st.divider()
-st.subheader(":vs: Match Predictor")
-
-import sys
-sys.path.insert(0, str(BASE_DIR / "src"))
-
-from predict_ipl_2027 import load_model, predict_match_proba
 import pandas as pd
+import plotly.express as px
+import streamlit as st
 
-model, le, classes, features = load_model()
-team_stats = pd.read_csv(DATA_DIR / "ipl_team_profiles_2027_real.csv")
-h2h_df = pd.read_csv(DATA_DIR / "ipl_h2h_real_2025.csv")
+ROOT = Path(__file__).resolve().parents[3]
+PREDICT_SCRIPT = ROOT / "src" / "predict_ipl_2027.py"
+OUTPUT_CSV = ROOT / "outputs" / "ipl_2027_winner_probabilities.csv"
+METRICS_JSON = ROOT / "outputs" / "model_metrics.json"
 
-teams = sorted(team_stats["team"].tolist())
+st.set_page_config(page_title="IPL 2027 Predictor", page_icon="🏏", layout="wide")
 
-col1, col2, col3 = st.columns(3)
-t1 = col1.selectbox("Team 1", teams, index=0)
-t2 = col2.selectbox("Team 2", teams, index=1)
-toss = col3.selectbox("Toss Winner", ["None"] + teams, index=0)
+st.markdown(
+    """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
 
-if t1 != t2:
-    toss_winner = toss if toss != "None" else None
-    p1 = predict_match_proba(model, le, classes, t1, t2, team_stats, h2h_df, toss_winner)
-    p2 = 1 - p1
+:root {
+  --ink: #132238;
+  --muted: #4f6274;
+  --card: #ffffff;
+  --ring: #d6dee6;
+}
 
-    colA, colB = st.columns(2)
-    colA.metric(t1, f"{p1:.1%}")
-    colB.metric(t2, f"{p2:.1%}")
+html, body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+}
 
-    fig3 = go.Figure(go.Indicator(
-        mode="gauge+number",
-        value=p1 * 100,
-        domain={"x": [0, 1], "y": [0, 1]},
-        title={"text": f"{t1} Win Probability"},
-        gauge={"axis": {"range": [0, 100]},
-               "bar": {"color": "#FF6B6B"},
-               "steps": [{"range": [0, 50], "color": "#e0e0e0"}, {"range": [50, 100], "color": "#4ECDC4"}]}))
-    st.plotly_chart(fig3, use_container_width=True)
-else:
-    st.info("Select two different teams to see match probabilities.")
+.stApp {
+  background:
+    radial-gradient(circle at 0% 0%, #fff2df 0%, transparent 34%),
+    radial-gradient(circle at 100% 0%, #dff6f3 0%, transparent 28%),
+    linear-gradient(180deg, #f8fafc 0%, #f2f5f9 100%);
+  color: var(--ink);
+}
 
-st.caption("Model trained on IPL 2008–2025 data. Predictions are simulations, not guarantees.")
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stApp small,
+.stApp div,
+.stMarkdown,
+.stText,
+.stCaption {
+  color: var(--ink);
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+[data-testid="stHeading"] {
+  color: var(--ink) !important;
+}
+
+[data-testid="stSidebar"] * {
+  color: var(--ink) !important;
+}
+
+[data-testid="stSlider"] label,
+[data-testid="stSlider"] div,
+[data-testid="stSlider"] p {
+  color: var(--ink) !important;
+}
+
+[data-testid="stDataFrame"] * {
+  color: var(--ink) !important;
+}
+
+.hero {
+  border: 1px solid var(--ring);
+  background: linear-gradient(120deg, #fffdf8 0%, #f3fffc 100%);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgba(19,34,56,0.07);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.hero p {
+  margin: 10px 0 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.metric-card {
+  background: var(--card);
+  border: 1px solid var(--ring);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 18px rgba(19,34,56,0.06);
+  margin-bottom: 10px;
+}
+
+[data-testid="stMetric"] * {
+  color: var(--ink) !important;
+}
+
+.stButton > button {
+  background: linear-gradient(120deg, #c84c09, #e0601f);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0.7rem 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+.stButton > button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(200,76,9,0.25);
+}
+
+div[data-testid="stMetric"] {
+  background: #ffffff;
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+div[data-testid="stMetricLabel"] {
+  color: var(--muted);
+}
+
+div[data-testid="stMetricValue"] {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 18px;
+  }
+}
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+<div class="hero">
+  <h1>IPL 2027 Winner Prediction Dashboard</h1>
+  <p>Run Monte Carlo season simulations with your trained real-data model and inspect title probabilities instantly.</p>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+
+
+@st.cache_data(show_spinner=False)
+def read_metrics() -> dict:
+    if not METRICS_JSON.exists():
+        return {}
+    return json.loads(METRICS_JSON.read_text(encoding="utf-8"))
+
+
+def run_simulation(simulations: int) -> tuple[bool, str]:
+    cmd = [sys.executable, str(PREDICT_SCRIPT), "--simulations", str(simulations)]
+    result = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+    if result.returncode != 0:
+        return False, (result.stderr or result.stdout).strip()
+    return True, result.stdout.strip()
+
+
+def read_probabilities() -> pd.DataFrame:
+    if not OUTPUT_CSV.exists():
+        return pd.DataFrame(columns=["team", "winner_probability"])
+    df = pd.read_csv(OUTPUT_CSV)
+    df = df.sort_values("winner_probability", ascending=False).reset_index(drop=True)
+    return df
+
+
+sidebar_col, content_col = st.columns([1, 2.3])
+
+with sidebar_col:
+    st.subheader("Simulation Controls")
+    simulations = st.slider("Number of simulations", min_value=1000, max_value=50000, step=1000, value=5000)
+
+    if st.button("Run Prediction", use_container_width=True):
+        with st.spinner("Running simulations..."):
+            ok, log = run_simulation(simulations)
+        if ok:
+            st.success("Prediction run completed.")
+            st.session_state["run_log"] = log
+        else:
+            st.error("Prediction failed.")
+            st.code(log)
+
+    if "run_log" in st.session_state:
+        with st.expander("Latest run log"):
+            st.text(st.session_state["run_log"])
+
+    metrics = read_metrics()
+    if metrics:
+        st.markdown("### Model Snapshot")
+        st.metric("Accuracy", f"{metrics.get('accuracy', 0):.3f}")
+        st.metric("ROC-AUC", f"{metrics.get('roc_auc', 0):.3f}")
+        st.metric("Log Loss", f"{metrics.get('log_loss', 0):.3f}")
+
+with content_col:
+    df = read_probabilities()
+    st.subheader("Title Winner Probabilities")
+
+    if df.empty:
+        st.info("No prediction file found yet. Click Run Prediction to generate results.")
+    else:
+        winner = df.iloc[0]
+        st.markdown(
+            f"""
+<div class="metric-card">
+  <span style="font-size:0.95rem;color:#4f6274;">Current Top Pick</span><br>
+  <span style="font-size:1.55rem;font-weight:700;color:#0f766e;line-height:1.2;">{winner['team']}</span><br>
+  <span style="font-size:1.08rem;color:#132238;">{winner['winner_probability'] * 100:.2f}% title chance</span>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+
+        chart_df = df[["team", "winner_probability"]].copy()
+        chart_df = chart_df.assign(prob_pct=lambda d: d["winner_probability"] * 100)
+
+        fig = px.bar(
+            chart_df,
+            x="prob_pct",
+            y="team",
+            orientation="h",
+            color="prob_pct",
+            color_continuous_scale=["#f8c9a6", "#c84c09", "#0f766e"],
+            labels={"team": "Team", "prob_pct": "Win Probability (%)"},
+            text=chart_df["prob_pct"].map(lambda x: f"{x:.1f}%"),
+        )
+        fig.update_layout(
+            plot_bgcolor="#ffffff",
+            paper_bgcolor="rgba(255,255,255,0)",
+            font=dict(color="#132238", size=14),
+          margin=dict(l=240, r=24, t=20, b=30),
+            coloraxis_showscale=False,
+            yaxis=dict(categoryorder="total ascending"),
+        )
+        fig.update_xaxes(
+          title_text="Win Probability (%)",
+          tickfont=dict(color="#334e68", size=14),
+          title_font=dict(color="#334e68", size=16),
+          gridcolor="#e6edf3",
+          zerolinecolor="#c8d4e0",
+          automargin=True,
+        )
+        fig.update_yaxes(
+          title_text="Team",
+          tickfont=dict(color="#334e68", size=14),
+          title_font=dict(color="#334e68", size=16),
+          automargin=True,
+        )
+        fig.update_traces(marker_line_width=0, textposition="outside", cliponaxis=False)
+        st.plotly_chart(fig, use_container_width=True)
+
+        display_df = (
+          df[["team", "winner_probability"]]
+          .assign(winner_probability=lambda d: (d["winner_probability"] * 100).round(2))
+          .rename(columns={"winner_probability": "winner_probability_percent"})
+        )
+        st.dataframe(display_df, use_container_width=True, hide_index=True)
