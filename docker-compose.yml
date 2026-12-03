@@ -1,0 +1,7 @@
+services:
+  ipl-predictor:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - SIMULATIONS=5000
