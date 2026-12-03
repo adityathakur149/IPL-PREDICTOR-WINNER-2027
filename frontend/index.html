@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL 2027 Winner Predictor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        select:focus {
+            outline: 2px solid #4ade80;
+        }
+        button {
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: #4ade80;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: #86efac;
+        }
+        button:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(74, 222, 128, 0.1);
+            border-radius: 0.75rem;
+            border: 1px solid #4ade80;
+            display: none;
+        }
+        .result h3 {
+            color: #4ade80;
+            margin-bottom: 1rem;
+        }
+        .prob-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .bar {
+            height: 20px;
+            border-radius: 10px;
+            margin-top: 0.25rem;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        .odds-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .odd-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .odd-item .team {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .odd-item .prob {
+            font-size: 1.25rem;
+            color: #4ade80;
+        }
+        .loading {
+            text-align: center;
+            color: #aaa;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IPL 2027 Winner Predictor</h1>
+        <p class="subtitle">Machine learning match outcome and title odds predictor</p>
+
+        <div class="card">
+            <div class="label">Match Prediction</div>
+            <select id="team1">loading teams...</select>
+            <select id="team2">loading teams...</select>
+            <button id="predictBtn" disabled>Predict Winner</button>
+            <div id="result" class="result">
+                <h3>Prediction Result</h3>
+                <div class="prob-row"><span id="t1Name">Team 1</span> <span id="t1Prob">--%</span></div>
+                <div class="bar"><div id="t1Bar" class="bar-fill" style="background: #4ade80; width: 0%"></div></div>
+                <div class="prob-row"><span id="t2Name">Team 2</span> <span id="t2Prob">--%</span></div>
+                <div class="bar"><div id="t2Bar" class="bar-fill" style="background: #ef4444; width: 0%"></div></div>
+                <div style="margin-top: 1rem; font-weight: 700; color: #4ade80;">
+                    Predicted Winner: <span id="winner">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="label">IPL 2027 Title Odds (All Teams)</div>
+            <div id="odds" class="odds-card">loading...</div>
+        </div>
+    </div>
+
+    <script>
+        const API = window.location.origin;
+        const team1Sel = document.getElementById('team1');
+        const team2Sel = document.getElementById('team2');
+        const predictBtn = document.getElementById('predictBtn');
+        const resultDiv = document.getElementById('result');
+        const oddsDiv = document.getElementById('odds');
+
+        function fillTeams(teams) {
+            team1Sel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join('');
+            team2Sel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join('');
+            team2Sel.value = teams[1] || '';
+            predictBtn.disabled = false;
+        }
+
+        async function loadTeams() {
+            try {
+                const r = await fetch(`${API}/teams`);
+                const data = await r.json();
+                fillTeams(data.teams);
+            } catch (e) {
+                team1Sel.innerHTML = '<option>Error loading teams</option>';
+            }
+        }
+
+        async function loadOdds() {
+            try {
+                const r = await fetch(`${API}/predict-2027`);
+                const data = await r.json();
+                oddsDiv.innerHTML = data.ranking.map(([team, prob]) => `
+                    <div class="odd-item">
+                        <div class="team">${team}</div>
+                        <div class="prob">${(prob * 100).toFixed(1)}%</div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                oddsDiv.innerHTML = '<div style="color:#ef4444">Error loading odds</div>';
+            }
+        }
+
+        async function predict() {
+            const t1 = team1Sel.value;
+            const t2 = team2Sel.value;
+            if (!t1 || !t2 || t1 === t2) return;
+            predictBtn.disabled = true;
+            predictBtn.textContent = 'Predicting...';
+            try {
+                const r = await fetch(`${API}/predict`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ team1: t1, team2: t2 })
+                });
+                const data = await r.json();
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+                document.getElementById('t1Name').textContent = data.team1;
+                document.getElementById('t2Name').textContent = data.team2;
+                document.getElementById('t1Prob').textContent = (data.team1_win_prob * 100).toFixed(1) + '%';
+                document.getElementById('t2Prob').textContent = (data.team2_win_prob * 100).toFixed(1) + '%';
+                document.getElementById('t1Bar').style.width = (data.team1_win_prob * 100).toFixed(1) + '%';
+                document.getElementById('t2Bar').style.width = (data.team2_win_prob * 100).toFixed(1) + '%';
+                document.getElementById('winner').textContent = data.predicted_winner;
+                resultDiv.style.display = 'block';
+            } catch (e) {
+                alert('Prediction failed');
+            } finally {
+                predictBtn.disabled = false;
+                predictBtn.textContent = 'Predict Winner';
+            }
+        }
+
+        predictBtn.addEventListener('click', predict);
+        loadTeams();
+        loadOdds();
+    </script>
+</body>
+</html>

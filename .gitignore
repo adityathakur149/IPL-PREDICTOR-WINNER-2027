@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyd
+.env
+.venv/
+venv/
+model.json
+.DS_Store
