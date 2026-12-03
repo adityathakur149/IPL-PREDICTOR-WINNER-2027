@@ -4,10 +4,10 @@ import math
 import os
 from collections import defaultdict
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "ipl_matches_2008_2025.csv")
+DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "ipl_matches_current.csv")
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "..", "backend", "model.json")
 
-TEAMS = ["KKR", "RCB", "CSK", "MI", "RR", "KXIP", "DD", "KXIM", "GL", "RPS", "SRH", "LSG", "GT", "DC"]
+TEAMS = ["CSK", "MI", "RCB", "KKR", "RR", "DC", "PBKS", "SRH", "LSG", "GT"]
 
 def sigmoid(x):
     return 1.0 / (1.0 + math.exp(-x))

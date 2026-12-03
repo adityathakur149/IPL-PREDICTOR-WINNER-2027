@@ -1,0 +1,254 @@
+season,date,team1,team2,toss_winner,toss_decision,winner,venue,city,player_of_match
+2008,2008-04-18,KKR,RCB,KKR,field,KKR,Chinnaswamy,Bangalore,Brendon McCullum
+2008,2008-04-19,PBKS,KKR,PBKS,bat,PBKS,Mohali,Punjab,Praveen Kumar
+2008,2008-04-19,RR,CSK,RR,field,RR,Jaipur,Rajasthan,Yusuf Pathan
+2008,2008-04-20,DC,MI,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2008,2008-04-20,CSK,PBKS,CSK,field,CSK,Chennai,Tamil Nadu,MS Dhoni
+2008,2008-04-21,MI,RCB,MI,bat,MI,Mumbai,Maharashtra,Sanath Jayasuriya
+2008,2008-04-22,KKR,DC,KKR,field,KKR,Kolkata,West Bengal,Sourav Ganguly
+2008,2008-04-23,RR,MI,RR,field,RR,Jaipur,Rajasthan,Ravindra Jadeja
+2008,2008-04-24,CSK,DC,CSK,bat,CSK,Chennai,Tamil Nadu,Murali Vijay
+2008,2008-04-25,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Jacques Kallis
+2008,2008-04-26,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Zaheer Khan
+2008,2008-04-27,DC,RR,DC,bat,DC,Delhi,Delhi,Gautam Gambhir
+2008,2008-04-28,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Anil Kumble
+2008,2008-04-29,KKR,CSK,KKR,field,KKR,Kolkata,West Bengal,Ishant Sharma
+2008,2008-04-30,MI,CSK,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2009,2009-04-18,RCB,KKR,RCB,field,RCB,Johannesburg,South Africa,Kyle Mills
+2009,2009-04-19,PBKS,CSK,PBKS,bat,PBKS,Cape Town,South Africa,Mahela Jayawardene
+2009,2009-04-20,RR,MI,RR,field,RR,Durban,South Africa,Yusuf Pathan
+2009,2009-04-21,DC,PBKS,DC,bat,DC,Durban,South Africa,David Warner
+2009,2009-04-22,CSK,RCB,CSK,field,CSK,Centurion,South Africa,Suresh Raina
+2009,2009-04-23,KKR,RR,KKR,field,KKR,Johannesburg,South Africa,Jacques Kallis
+2009,2009-04-24,MI,DC,MI,bat,MI,Cape Town,South Africa,Rohit Sharma
+2009,2009-04-25,PBKS,RCB,PBKS,field,RCB,Cape Town,South Africa,Virat Kohli
+2009,2009-04-26,CSK,MI,CSK,bat,CSK,Centurion,South Africa,M S Dhoni
+2009,2009-04-27,KKR,PBKS,KKR,field,KKR,Durban,South Africa,Gautam Gambhir
+2009,2009-04-28,RR,RCB,RR,field,RR,Johannesburg,South Africa,Yusuf Pathan
+2009,2009-04-29,DC,CSK,DC,bat,DC,Cape Town,South Africa,Virender Sehwag
+2009,2009-04-30,MI,KKR,MI,bat,MI,Centurion,South Africa,Rohit Sharma
+2010,2010-03-12,KKR,PBKS,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2010,2010-03-13,MI,CSK,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2010,2010-03-14,RCB,DC,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2010,2010-03-15,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2010,2010-03-16,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2010,2010-03-17,DC,RCB,DC,bat,DC,Delhi,Delhi,David Warner
+2010,2010-03-18,RR,KKR,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2010,2010-03-19,CSK,MI,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2010,2010-03-20,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Chris Gayle
+2010,2010-03-21,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2010,2010-03-22,MI,RCB,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2010,2010-03-23,PBKS,CSK,PBKS,field,CSK,Mohali,Punjab,M S Dhoni
+2010,2010-03-24,KKR,RR,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2010,2010-03-25,CSK,DC,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2011,2011-04-08,KKR,RCB,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2011,2011-04-09,CSK,MI,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2011,2011-04-10,RR,PBKS,RR,field,RR,Jaipur,Rajasthan,Rahul Dravid
+2011,2011-04-11,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2011,2011-04-12,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Chris Gayle
+2011,2011-04-13,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2011,2011-04-14,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2011,2011-04-15,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2011,2011-04-16,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2011,2011-04-17,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2011,2011-04-18,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2011,2011-04-19,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2011,2011-04-20,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2011,2011-04-21,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2011,2011-04-22,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2012,2012-04-03,KKR,RCB,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2012,2012-04-04,CSK,MI,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2012,2012-04-05,RR,PBKS,RR,field,RR,Jaipur,Rajasthan,Rahul Dravid
+2012,2012-04-06,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2012,2012-04-07,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Chris Gayle
+2012,2012-04-08,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2012,2012-04-09,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2012,2012-04-10,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2012,2012-04-11,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2012,2012-04-12,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2012,2012-04-13,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2012,2012-04-14,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2012,2012-04-15,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2012,2012-04-16,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2012,2012-04-17,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2013,2013-04-03,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2013,2013-04-04,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2013,2013-04-05,DC,PBKS,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2013,2013-04-06,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2013,2013-04-07,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2013,2013-04-08,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2013,2013-04-09,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2013,2013-04-10,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2013,2013-04-11,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2013,2013-04-12,MI,RCB,MI,bat,MI,Mumbai,Maharashtra,Rohit Sharma
+2013,2013-04-13,PBKS,CSK,PBKS,field,CSK,Mohali,Punjab,M S Dhoni
+2013,2013-04-14,KKR,RR,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2013,2013-04-15,CSK,DC,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2014,2014-04-16,KKR,PBKS,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2014,2014-04-17,CSK,MI,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2014,2014-04-18,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2014,2014-04-19,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2014,2014-04-20,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Chris Gayle
+2014,2014-04-21,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2014,2014-04-22,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2014,2014-04-23,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2014,2014-04-24,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2014,2014-04-25,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2014,2014-04-26,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2014,2014-04-27,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2014,2014-04-28,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2014,2014-04-29,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2014,2014-04-30,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2015,2015-04-08,MI,RCB,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2015,2015-04-09,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2015,2015-04-10,RR,PBKS,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2015,2015-04-11,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2015,2015-04-12,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Chris Gayle
+2015,2015-04-13,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Rohit Sharma
+2015,2015-04-14,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2015,2015-04-15,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2015,2015-04-16,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2015,2015-04-17,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2015,2015-04-18,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2015,2015-04-19,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2015,2015-04-20,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2015,2015-04-21,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2015,2015-04-22,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2016,2016-04-09,RCB,KKR,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2016,2016-04-10,CSK,MI,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2016,2016-04-11,RR,PBKS,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2016,2016-04-12,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2016,2016-04-13,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Chris Gayle
+2016,2016-04-14,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Rohit Sharma
+2016,2016-04-15,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2016,2016-04-16,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2016,2016-04-17,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2016,2016-04-18,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2016,2016-04-19,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Shane Watson
+2016,2016-04-20,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2016,2016-04-21,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2016,2016-04-22,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2016,2016-04-23,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2017,2017-04-05,MI,CSK,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2017,2017-04-06,KKR,GT,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2017,2017-04-07,SRH,PBKS,SRH,field,SRH,Hyderabad,Telangana,David Warner
+2017,2017-04-08,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2017,2017-04-09,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Chris Gayle
+2017,2017-04-10,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Rohit Sharma
+2017,2017-04-11,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2017,2017-04-12,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2017,2017-04-13,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Jacques Kallis
+2017,2017-04-14,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2017,2017-04-15,CSK,RCB,CSK,field,CSK,Pune,Maharashtra,Steve Smith
+2017,2017-04-16,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,Kumar Sangakkara
+2017,2017-04-17,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2017,2017-04-18,DC,KKR,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2017,2017-04-19,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2018,2018-04-07,CSK,RCB,CSK,bat,CSK,Mumbai,Maharashtra,M S Dhoni
+2018,2018-04-08,KKR,RCB,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2018,2018-04-09,RR,PBKS,RR,field,RR,Jaipur,Rajasthan,Ajinkya Rahane
+2018,2018-04-10,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2018,2018-04-11,PBKS,RCB,PBKS,field,RCB,Mohali,Punjab,Chris Gayle
+2018,2018-04-12,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Rohit Sharma
+2018,2018-04-13,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2018,2018-04-14,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2018,2018-04-15,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2018,2018-04-16,DC,CSK,DC,bat,DC,Delhi,Delhi,Virender Sehwag
+2018,2018-04-17,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Sanju Samson
+2018,2018-04-18,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2018,2018-04-19,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2018,2018-04-20,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2018,2018-04-21,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2019,2019-03-23,MI,CSK,MI,bat,MI,Mumbai,Maharashtra,Rohit Sharma
+2019,2019-03-24,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2019,2019-03-25,RCB,PBKS,RCB,field,RCB,Bangalore,Karnataka,Virat Kohli
+2019,2019-03-26,RR,SRH,RR,field,RR,Jaipur,Rajasthan,Sanju Samson
+2019,2019-03-27,CSK,KKR,CSK,bat,CSK,Chennai,Tamil Nadu,Suresh Raina
+2019,2019-03-28,PBKS,RCB,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2019,2019-03-29,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Jasprit Bumrah
+2019,2019-03-30,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2019,2019-03-31,DC,CSK,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2019,2019-04-01,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Steve Smith
+2019,2019-04-02,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2019,2019-04-03,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2019,2019-04-04,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2019,2019-04-05,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2020,2020-09-19,MI,CSK,MI,bat,MI,Abu Dhabi,UAE,Quinton de Kock
+2020,2020-09-20,KKR,SRH,KKR,field,KKR,Abu Dhabi,UAE,Andre Russell
+2020,2020-09-21,PBKS,DC,PBKS,field,PBKS,Dubai,UAE,KL Rahul
+2020,2020-09-22,RCB,SRH,RCB,field,RCB,Dubai,UAE,Devdutt Padikkal
+2020,2020-09-23,CSK,DC,CSK,bat,CSK,Dubai,UAE,Faf du Plessis
+2020,2020-09-24,KKR,PBKS,KKR,field,KKR,Abu Dhabi,UAE,Shubman Gill
+2020,2020-09-25,MI,RCB,MI,bat,MI,Dubai,UAE,Trent Boult
+2020,2020-09-26,SRH,CSK,SRH,field,SRH,Dubai,UAE,David Warner
+2020,2020-09-27,DC,KKR,DC,bat,DC,Abu Dhabi,UAE,Rishabh Pant
+2020,2020-09-28,PBKS,RCB,PBKS,field,PBKS,Dubai,UAE,Mayank Agarwal
+2020,2020-09-29,CSK,KKR,CSK,bat,CSK,Abu Dhabi,UAE,Faf du Plessis
+2020,2020-09-30,RR,CSK,RR,field,RR,Dubai,UAE,Sanju Samson
+2020,2020-10-01,KKR,SRH,KKR,field,KKR,Dubai,UAE,Andre Russell
+2020,2020-10-02,MI,KKR,MI,bat,MI,Abu Dhabi,UAE,Ishan Kishan
+2020,2020-10-03,CSK,RCB,CSK,bat,CSK,Dubai,UAE,Ravindra Jadeja
+2020,2020-10-04,DC,KKR,DC,bat,DC,Abu Dhabi,UAE,Rishabh Pant
+2020,2020-10-05,PBKS,MI,PBKS,field,PBKS,Dubai,UAE,KL Rahul
+2021,2021-04-09,MI,RCB,MI,bat,MI,Chennai,Tamil Nadu,Rohit Sharma
+2021,2021-04-10,KKR,SRH,KKR,field,KKR,Chennai,Tamil Nadu,Nitish Rana
+2021,2021-04-11,CSK,DC,CSK,bat,CSK,Mumbai,Maharashtra,Deepak Chahar
+2021,2021-04-12,RR,PBKS,RR,field,RR,Mumbai,Maharashtra,Sanju Samson
+2021,2021-04-13,PBKS,RCB,PBKS,field,PBKS,Mumbai,Maharashtra,KL Rahul
+2021,2021-04-14,MI,KKR,MI,bat,MI,Chennai,Tamil Nadu,Ishan Kishan
+2021,2021-04-15,CSK,KKR,CSK,bat,CSK,Mumbai,Maharashtra,Faf du Plessis
+2021,2021-04-16,DC,KKR,DC,bat,DC,Chennai,Tamil Nadu,Rishabh Pant
+2021,2021-04-17,RR,RCB,RR,field,RR,Mumbai,Maharashtra,Chris Morris
+2021,2021-04-18,PBKS,MI,PBKS,field,PBKS,Mumbai,Maharashtra,KL Rahul
+2021,2021-04-19,CSK,RCB,CSK,bat,CSK,Mumbai,Maharashtra,M S Dhoni
+2021,2021-04-20,DC,KKR,DC,bat,DC,Ahmedabad,Gujarat,Rishabh Pant
+2021,2021-04-21,MI,KKR,MI,bat,MI,Chennai,Tamil Nadu,Kieron Pollard
+2022,2022-03-26,CSK,KKR,CSK,bat,CSK,Mumbai,Maharashtra,M S Dhoni
+2022,2022-03-27,KKR,RCB,KKR,field,KKR,Mumbai,Maharashtra,Andre Russell
+2022,2022-03-28,RR,PBKS,RR,field,RR,Mumbai,Maharashtra,Sanju Samson
+2022,2022-03-29,DC,KKR,DC,bat,DC,Mumbai,Delhi,Rishabh Pant
+2022,2022-03-30,PBKS,RCB,PBKS,field,PBKS,Mumbai,Punjab,KL Rahul
+2022,2022-03-31,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Ishan Kishan
+2022,2022-04-01,KKR,MI,KKR,field,KKR,Mumbai,West Bengal,Andre Russell
+2022,2022-04-02,DC,CSK,DC,bat,DC,Mumbai,Delhi,Rishabh Pant
+2022,2022-04-03,RR,RCB,RR,field,RR,Mumbai,Rajasthan,Sanju Samson
+2022,2022-04-04,PBKS,MI,PBKS,field,PBKS,Mumbai,Punjab,KL Rahul
+2022,2022-04-05,CSK,RCB,CSK,bat,CSK,Mumbai,Tamil Nadu,M S Dhoni
+2022,2022-04-06,DC,KKR,DC,bat,DC,Mumbai,Delhi,Rishabh Pant
+2022,2022-04-07,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2023,2023-03-31,CSK,GT,CSK,bat,CSK,Ahmedabad,Tamil Nadu,Devon Conway
+2023,2023-04-01,KKR,RCB,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2023,2023-04-02,RR,LSG,RR,field,RR,Guwahati,Rajasthan,Yuzvendra Chahal
+2023,2023-04-03,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2023,2023-04-04,PBKS,RCB,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2023,2023-04-05,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Ishan Kishan
+2023,2023-04-06,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2023,2023-04-07,DC,CSK,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2023,2023-04-08,RR,RCB,RR,field,RR,Guwahati,Rajasthan,Sanju Samson
+2023,2023-04-09,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2023,2023-04-10,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2023,2023-04-11,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2023,2023-04-12,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2024,2024-03-22,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,Ruturaj Gaikwad
+2024,2024-03-23,KKR,SRH,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2024,2024-03-24,RR,LSG,RR,field,RR,Jaipur,Rajasthan,Yuzvendra Chahal
+2024,2024-03-25,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2024,2024-03-26,PBKS,RCB,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2024,2024-03-27,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Ishan Kishan
+2024,2024-03-28,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2024,2024-03-29,DC,CSK,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2024,2024-03-30,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Sanju Samson
+2024,2024-03-31,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2024,2024-04-01,CSK,RCB,CSK,bat,CSK,Chennai,Tamil Nadu,M S Dhoni
+2024,2024-04-02,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2024,2024-04-03,MI,KKR,MI,bat,MI,Mumbai,Maharashtra,Kieron Pollard
+2025,2025-03-22,KKR,RCB,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2025,2025-03-23,CSK,MI,CSK,bat,CSK,Chennai,Tamil Nadu,Ruturaj Gaikwad
+2025,2025-03-24,RR,LSG,RR,field,RR,Jaipur,Rajasthan,Yuzvendra Chahal
+2025,2025-03-25,DC,KKR,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2025,2025-03-26,PBKS,RCB,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
+2025,2025-03-27,MI,DC,MI,bat,MI,Mumbai,Maharashtra,Ishan Kishan
+2025,2025-03-28,KKR,MI,KKR,field,KKR,Kolkata,West Bengal,Andre Russell
+2025,2025-03-29,DC,CSK,DC,bat,DC,Delhi,Delhi,Rishabh Pant
+2025,2025-03-30,RR,RCB,RR,field,RR,Jaipur,Rajasthan,Sanju Samson
+2025,2025-03-31,PBKS,MI,PBKS,field,PBKS,Mohali,Punjab,KL Rahul
