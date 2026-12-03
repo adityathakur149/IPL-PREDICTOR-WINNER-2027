@@ -4,235 +4,369 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IPL 2027 Winner Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-            min-height: 100vh;
-            padding: 2rem;
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        h1 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #aaa;
-            margin-bottom: 2rem;
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: #e0e0e0;
-        }
-        select {
-            width: 100%;
-            padding: 0.75rem;
-            border-radius: 0.5rem;
-            border: none;
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-        }
-        select:focus {
-            outline: 2px solid #4ade80;
-        }
-        button {
-            width: 100%;
-            padding: 0.875rem;
-            border-radius: 0.5rem;
-            border: none;
-            background: #4ade80;
-            color: #0f172a;
-            font-weight: 700;
-            font-size: 1rem;
+        .team-card {
+            transition: all 0.2s ease;
             cursor: pointer;
-            margin-top: 0.5rem;
         }
-        button:hover {
-            background: #86efac;
-        }
-        button:disabled {
-            background: #6b7280;
-            cursor: not-allowed;
-        }
-        .result {
-            margin-top: 1.5rem;
-            padding: 1.5rem;
+        .team-card.selected {
+            border-color: #4ade80;
             background: rgba(74, 222, 128, 0.1);
-            border-radius: 0.75rem;
-            border: 1px solid #4ade80;
-            display: none;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.15);
         }
-        .result h3 {
-            color: #4ade80;
-            margin-bottom: 1rem;
-        }
-        .prob-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-        .bar {
-            height: 20px;
-            border-radius: 10px;
-            margin-top: 0.25rem;
+        .team-card:hover {
+            border-color: rgba(74, 222, 128, 0.3);
         }
         .bar-fill {
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .odds-card {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
         }
-        .odd-item {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 1rem;
-            border-radius: 0.5rem;
-            text-align: center;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .odd-item .team {
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-bottom: 0.25rem;
+        .gradient-text {
+            background: linear-gradient(to right, #4ade80, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .odd-item .prob {
-            font-size: 1.25rem;
-            color: #4ade80;
+        .loader {
+            border: 3px solid rgba(74, 222, 128, 0.3);
+            border-top: 3px solid #4ade80;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: none;
         }
-        .loading {
-            text-align: center;
-            color: #aaa;
-            margin: 2rem 0;
-        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
-<body>
-    <div class="container">
-        <h1>IPL 2027 Winner Predictor</h1>
-        <p class="subtitle">Machine learning match outcome and title odds predictor</p>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
 
-        <div class="card">
-            <div class="label">Match Prediction</div>
-            <select id="team1">loading teams...</select>
-            <select id="team2">loading teams...</select>
-            <button id="predictBtn" disabled>Predict Winner</button>
-            <div id="result" class="result">
-                <h3>Prediction Result</h3>
-                <div class="prob-row"><span id="t1Name">Team 1</span> <span id="t1Prob">--%</span></div>
-                <div class="bar"><div id="t1Bar" class="bar-fill" style="background: #4ade80; width: 0%"></div></div>
-                <div class="prob-row"><span id="t2Name">Team 2</span> <span id="t2Prob">--%</span></div>
-                <div class="bar"><div id="t2Bar" class="bar-fill" style="background: #ef4444; width: 0%"></div></div>
-                <div style="margin-top: 1rem; font-weight: 700; color: #4ade80;">
-                    Predicted Winner: <span id="winner">--</span>
+    <!-- Header -->
+    <header class="bg-slate-900 border-b border-slate-800 py-4 px-6 sticky top-0 z-50 glass">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-gradient-to-br from-green-400 to-cyan-500 rounded-lg flex items-center justify-center shadow-lg shadow-green-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M23 15c0 4.142-3.343 7.5-7.5 7.5s-7.5-3.358-7.5-7.5c0-2.091.836-4.002 2.207-5.478M12 15V7m0 0L9.172 4.172a1 1 0 00-1.414 0L4.586 8.586a1 1 0 000 1.414L6.586 11H6m5.5 4h2.332c.573 0 1.041-.465 1.041-1.039v-2.332c0-.574-.468-1.039-1.041-1.039H10.5c-.573 0-1.041.465-1.041 1.039v2.332c0 .574.468 1.039 1.041 1.039zm1.666-4.172a1 1 0 00-1.414 0L8.586 11.586a1 1 0 000 1.414L10.5 13h2m0-4a1 1 0 00-1.414 0L8.586 5.586a1 1 0 000-1.414L6.586 3H6c-.573 0-1.041.465-1.041 1.039v2.332c0 .574.468 1.039 1.041 1.039h2m-2-4V1m0 0l4.586 4.586a1 1 0 010 1.414L9.586 11H9m5.5-8c0-1.31-.53-2.5-1.37-3.35a1 1 0 00-1.414 0C7.57 4.65 7.04 5.84 7.04 7v2c0 1.16.47 2.21 1.26 3l3.835 3.835a1 1 0 001.414 0L15 9.5c.79-.79 1.26-1.84 1.26-3V7c0-1.16-.47-2.21-1.26-3z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white tracking-tight">IPL <span class="text-green-400">Winner Predictor</span></h1>
+                    <p class="text-xs text-slate-400">ML-powered match outcome & title odds</p>
                 </div>
             </div>
+            <div class="flex items-center gap-4 text-sm text-slate-400">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    API Online
+                </div>
+                <a href="https://github.com/adityathakur149/IPL-Winner-Predictor-2027" target="_blank" class="hover:text-green-400 transition">
+                    GitHub <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-4.77 0-0.84-.43-1.57-1.1-2.16-0.36-0.2-0.75-0.38-1.13-0.56-0.08-0.14-0.04-0.33-0.02-0.51 0.02-0.32 0.14-0.65 0.34-0.94-0.65-0.12-1.32-0.25-2-0.36-0.37-0.06-0.77-0.1-1.16-0.11-0.24-0.01-0.47 0.01-0.69 0.04-0.28 0.03-0.55 0.1-0.8 0.18-0.17 0.05-0.35 0.1-0.52 0.17-0.08 0.37-0.12 0.55-0.12 0.19 0 0.39 0.03 0.57 0.09 0.26 0.07 0.52 0.19 0.76 0.34 0.05 0.04 0.1 0.08 0.15 0.12 0.11 0.09 0.22 0.18 0.32 0.28 0.22 0.22 0.42 0.46 0.59 0.71 0.28 0.51 0.49 1.07 0.63 1.64 0.03 0.11 0.07 0.22 0.1 0.34 0.06 0.23 0.09 0.47 0.09 0.71 0 0.33-0.03 0.66-0.08 0.98-0.01 0.05-0.01 0.11-0.02 0.16-0.01 0.08-0.04 0.15-0.06 0.22-0.02 0.07-0.01 0.15-0.03 0.22-0.02 0.08-0.04 0.16-0.06 0.24-0.01 0.04-0.03 0.08-0.04 0.12-0.01 0.03-0.02 0.06-0.02 0.09-0.01 0.04-0.01 0.08-0.02 0.12-0.01 0.04-0.03 0.08-0.04 0.12-0.01 0.03-0.01 0.06-0.02 0.09-0.01 0.03-0.03 0.06-0.04 0.09-0.01 0.03-0.02 0.06-0.02 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09-0.01 0.03-0.02 0.06-0.03 0.09z"></path></svg>
+                </a>
+            </div>
         </div>
+    </header>
 
-        <div class="card">
-            <div class="label">IPL 2027 Title Odds (All Teams)</div>
-            <div id="odds" class="odds-card">loading...</div>
+    <main class="flex-1 max-w-7xl mx-auto w-full px-6 py-8 space-y-8">
+        
+        <!-- Intro -->
+        <section class="fade-in">
+            <div class="glass rounded-2xl p-8">
+                <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-cyan-400 mb-2">Predict the IPL 2027 Champion</h2>
+                <p class="text-slate-400 max-w-xl">
+                    Built from scratch with <span class="text-green-400 font-semibold">NumPy</span> logistic regression trained on 18 seasons of IPL data (2008&ndash;2025). No pandas, no scikit-learn &mdash; just clean, dependency-light ML served via <span class="text-cyan-400 font-semibold">FastAPI</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Match Predictor -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 fade-in" style="animation-delay: 0.1s;">
+            <div class="lg:col-span-7">
+                <div class="glass rounded-2xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-white">Match Prediction</h3>
+                        <button id="swapBtn" class="text-green-400 hover:text-green-300 text-sm font-medium flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15H4m0 0H2m6 7l6-6-6-6m6 7V9m3 7v-3m-3 3l6-6-6-6"></path></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300 uppercase tracking-wider">Team 1</label>
+                            <div class="relative">
+                                <select id="team1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-green-400 focus:border-transparent outline-none transition-all">
+                                    <option value="">Select team</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-300 uppercase tracking-wider">Team 2</label>
+                            <div class="relative">
+                                <select id="team2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-green-400 focus:border-transparent outline-none transition-all">
+                                    <option value="">Select team</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="predictBtn" class="w-full mt-8 bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg shadow-green-600/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                        <span>Predict Winner</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+
+                    <div id="result" class="mt-8 hidden">
+                        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                            <div class="relative z-10 flex items-center justify-between mb-6">
+                                <div class="text-center flex-1">
+                                    <p class="text-sm text-slate-400 uppercase tracking-wider font-semibold">Team 1</p>
+                                    <h4 id="t1Name" class="text-2xl font-bold text-white mt-1">--</h4>
+                                </div>
+                                <div class="text-4xl font-black text-white">VS</div>
+                                <div class="text-center flex-1">
+                                    <p class="text-sm text-slate-400 uppercase tracking-wider font-semibold">Team 2</p>
+                                    <h4 id="t2Name" class="text-2xl font-bold text-white mt-1">--</h4>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span id="t1ProbLabel" class="text-slate-300">Team 1 Win Probability</span>
+                                        <span id="t1ProbVal" class="text-green-400 font-bold">--%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+                                        <div id="t1Bar" class="bg-green-500 h-full rounded-full bar-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span id="t2ProbLabel" class="text-slate-300">Team 2 Win Probability</span>
+                                        <span id="t2ProbVal" class="text-rose-400 font-bold">--%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+                                        <div id="t2Bar" class="bg-rose-500 h-full rounded-full bar-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 rounded-xl bg-green-500/5 border border-green-500/10 text-center">
+                                <p class="text-sm text-green-400 font-semibold uppercase tracking-wider mb-1">Predicted Winner</p>
+                                <h3 id="winnerDisplay" class="text-2xl font-bold text-white">--</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Title Odds -->
+            <div class="lg:col-span-5">
+                <div class="glass rounded-2xl p-8">
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        IPL 2027 Title Odds
+                    </h3>
+                    <div id="oddsContainer" class="space-y-3">
+                        <div class="text-center py-8 text-slate-500">Loading title odds...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="fade-in" style="animation-delay: 0.2s;">
+            <div class="glass rounded-2xl p-8">
+                <h3 class="text-lg font-bold text-white mb-6">Win Probability Visualization</h3>
+                <div class="h-96">
+                    <canvas id="probChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-6 fade-in" style="animation-delay: 0.3s;">
+            <div class="glass rounded-xl p-6">
+                <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Matches Analyzed</div>
+                <div class="text-3xl font-bold text-white">253</div>
+            </div>
+            <div class="glass rounded-xl p-6">
+                <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Seasons Covered</div>
+                <div class="text-3xl font-bold text-white">2008&ndash;2025</div>
+            </div>
+            <div class="glass rounded-xl p-6">
+                <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Model</div>
+                <div class="text-xl font-bold text-green-400">NumPy LogReg</div>
+            </div>
+            <div class="glass rounded-xl p-6">
+                <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider">API</div>
+                <div class="text-xl font-bold text-cyan-400">FastAPI</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 border-t border-slate-800 py-6 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+            <div>IPL Winner Predictor 2027 &bull; Built for internship portfolio</div>
+            <div class="flex gap-4">
+                <a href="https://github.com/adityathakur149/IPL-Winner-Predictor-2027" target="_blank" class="hover:text-slate-300 transition">GitHub</a>
+                <a href="https://github.com/adityathakur149" target="_blank" class="hover:text-slate-300 transition">Aditya Thakur</a>
+            </div>
         </div>
-    </div>
+    </footer>
 
     <script>
-        const API = window.location.origin;
+        const API_BASE = 'http://127.0.0.1:8000';
         const team1Sel = document.getElementById('team1');
         const team2Sel = document.getElementById('team2');
         const predictBtn = document.getElementById('predictBtn');
-        const resultDiv = document.getElementById('result');
-        const oddsDiv = document.getElementById('odds');
+        const loader = document.getElementById('loader');
+        const result = document.getElementById('result');
+        const swapBtn = document.getElementById('swapBtn');
+        const oddsContainer = document.getElementById('oddsContainer');
 
-        function fillTeams(teams) {
-            team1Sel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join('');
-            team2Sel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join('');
-            team2Sel.value = teams[1] || '';
-            predictBtn.disabled = false;
-        }
+        let chart = null;
 
         async function loadTeams() {
             try {
-                const r = await fetch(`${API}/teams`);
-                const data = await r.json();
-                fillTeams(data.teams);
+                const res = await fetch(`${API_BASE}/teams`);
+                const data = await res.json();
+                const options = data.teams.map(t => `<option value="${t}">${t}</option>`).join('');
+                team1Sel.innerHTML = '<option value="">Select team</option>' + options;
+                team2Sel.innerHTML = '<option value="">Select team</option>' + options;
+                team1Sel.value = data.teams[0] || '';
+                team2Sel.value = data.teams[1] || '';
             } catch (e) {
-                team1Sel.innerHTML = '<option>Error loading teams</option>';
+                console.error('Failed to load teams', e);
             }
         }
 
         async function loadOdds() {
             try {
-                const r = await fetch(`${API}/predict-2027`);
-                const data = await r.json();
-                oddsDiv.innerHTML = data.ranking.map(([team, prob]) => `
-                    <div class="odd-item">
-                        <div class="team">${team}</div>
-                        <div class="prob">${(prob * 100).toFixed(1)}%</div>
-                    </div>
-                `).join('');
+                const res = await fetch(`${API_BASE}/predict-2027`);
+                const data = await res.json();
+                renderOdds(data.ranking);
             } catch (e) {
-                oddsDiv.innerHTML = '<div style="color:#ef4444">Error loading odds</div>';
+                oddsContainer.innerHTML = '<div class="text-center py-8 text-rose-400">Failed to load odds</div>';
+                console.error(e);
             }
+        }
+
+        function renderOdds(ranking) {
+            oddsContainer.innerHTML = ranking.map(([team, prob], i) => `
+                <div class="group relative">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-sm font-semibold text-slate-300 group-hover:text-white transition">${team}</span>
+                        <span class="text-sm font-bold ${i === 0 ? 'text-green-400' : 'text-slate-400'}">${(prob * 100).toFixed(1)}%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-green-400 to-cyan-400 h-full rounded-full bar-fill" style="width: ${prob * 100}%"></div>
+                    </div>
+                </div>
+            `).join('');
         }
 
         async function predict() {
             const t1 = team1Sel.value;
             const t2 = team2Sel.value;
-            if (!t1 || !t2 || t1 === t2) return;
+            if (!t1 || !t2 || t1 === t2) {
+                alert('Please select two different teams');
+                return;
+            }
+
             predictBtn.disabled = true;
-            predictBtn.textContent = 'Predicting...';
+            loader.style.display = 'block';
+            result.classList.add('hidden');
+
             try {
-                const r = await fetch(`${API}/predict`, {
+                const res = await fetch(`${API_BASE}/predict`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ team1: t1, team2: t2 })
                 });
-                const data = await r.json();
+                const data = await res.json();
+
                 if (data.error) {
                     alert(data.error);
                     return;
                 }
+
                 document.getElementById('t1Name').textContent = data.team1;
                 document.getElementById('t2Name').textContent = data.team2;
-                document.getElementById('t1Prob').textContent = (data.team1_win_prob * 100).toFixed(1) + '%';
-                document.getElementById('t2Prob').textContent = (data.team2_win_prob * 100).toFixed(1) + '%';
+                document.getElementById('t1ProbVal').textContent = (data.team1_win_prob * 100).toFixed(1) + '%';
+                document.getElementById('t2ProbVal').textContent = (data.team2_win_prob * 100).toFixed(1) + '%';
+                document.getElementById('t1ProbLabel').textContent = data.team1 + ' Win Probability';
+                document.getElementById('t2ProbLabel').textContent = data.team2 + ' Win Probability';
                 document.getElementById('t1Bar').style.width = (data.team1_win_prob * 100).toFixed(1) + '%';
                 document.getElementById('t2Bar').style.width = (data.team2_win_prob * 100).toFixed(1) + '%';
-                document.getElementById('winner').textContent = data.predicted_winner;
-                resultDiv.style.display = 'block';
+                document.getElementById('winnerDisplay').textContent = data.predicted_winner;
+
+                result.classList.remove('hidden');
+                result.classList.add('fade-in');
+
+                updateChart(data.team1, data.team1_win_prob, data.team2, data.team2_win_prob);
             } catch (e) {
-                alert('Prediction failed');
+                alert('Prediction failed. Is the backend running?');
+                console.error(e);
             } finally {
                 predictBtn.disabled = false;
-                predictBtn.textContent = 'Predict Winner';
+                loader.style.display = 'none';
             }
         }
 
+        function updateChart(t1, p1, t2, p2) {
+            const ctx = document.getElementById('probChart').getContext('2d');
+            if (chart) chart.destroy();
+            chart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [t1, t2],
+                    datasets: [{
+                        data: [p1, p2],
+                        backgroundColor: ['#4ade80', '#f87171'],
+                        borderColor: ['#15803d', '#b91c1c'],
+                        borderWidth: 3,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter', size: 14 } } },
+                        tooltip: { 
+                            callbacks: {
+                                label: ctx => `${ctx.label}: ${(ctx.parsed * 100).toFixed(1)}%`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        swapBtn.addEventListener('click', () => {
+            const temp = team1Sel.value;
+            team1Sel.value = team2Sel.value;
+            team2Sel.value = temp;
+            result.classList.add('hidden');
+        });
+
         predictBtn.addEventListener('click', predict);
+
+        // Init
         loadTeams();
         loadOdds();
     </script>
