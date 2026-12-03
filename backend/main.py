@@ -23,60 +23,61 @@ TEAM_INSIGHTS = {
         "name": "Chennai Super Kings",
         "why": "Most consistent franchise in IPL history with 5 titles. MS Dhoni's captaincy, experienced core, and Chepauk home advantage make them playoff regulars. They win with calm under pressure and smart player retention.",
         "strength": "Experience, finishing ability, home conditions at Chepauk",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/chennai-super-kings/squad
+        "squad": ["Khaleel Ahmed", "Dewald Brevis", "Rahul Chahar", "Mukesh Choudhary"],
     },
     "MI": {
         "name": "Mumbai Indians",
         "why": "5 IPL titles — the most successful franchise. Deep squad, strong scouting, and a win-at-all-costs culture. They peak at the right time and have a history of turning around poor starts.",
         "strength": "Squad depth, big-match temperament, Rohit Sharma legacy",
+        "squad": ["Ruchit Ahir", "Atharva Ankolekar", "Raj Bawa", "Krish Bhagat"],
     },
     "RCB": {
         "name": "Royal Challengers Bengaluru",
         "why": "Explosive batting lineup with Virat Kohli and power hitters. They win when their top three fire and their bowlers defend small totals. High fan energy and aggressive intent.",
         "strength": "Top-order batting, chasing ability, home support at Chinnaswamy",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/royal-challengers-bengaluru/squad
+        "squad": ["Jacob Bethell", "Kanishk Chouhan", "Jordan Cox", "Rasikh Dar"],
     },
     "KKR": {
         "name": "Kolkata Knight Riders",
         "why": "2024 IPL champions under Shreyas Iyer. Balanced squad with spin dominance (Varun Chakravarthy, Sunil Narine) and aggressive openers (Sunil Narine, Venkatesh Iyer).",
         "strength": "Spin attack, powerplay aggression, balanced squad",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/kolkata-knight-riders/squad
+        "squad": ["Finn Allen", "Vaibhav Arora", "Varun Chakaravarthy", "Tejasvi Dahiya"],
     },
     "RR": {
         "name": "Rajasthan Royals",
         "why": "First-ever IPL champions (2008). Strong Indian core, smart auctions, and Sanju Samson's leadership. They win with underrated players stepping up and trust in young talent.",
         "strength": "Indian talent pipeline, auction strategy, captaincy",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/rajasthan-royals/squad
+        "squad": ["Jofra Archer", "Ravi Bishnoi", "Nandre Burger", "Emanjot Singh Chahal"],
     },
     "DC": {
         "name": "Delhi Capitals",
         "why": "Young, energetic squad with Rishabh Pant's aggressive captaincy. Strong pace attack and explosive top order. They win with fearless cricket and home-ground familiarity at Arun Jaitley.",
         "strength": "Pace battery, young aggression, Delhi home conditions",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/delhi-capitals/squad
+        "squad": ["Rehan Ahmed", "Dushmantha Chameera", "Ben Duckett", "Kyle Jamieson"],
     },
     "PBKS": {
         "name": "Punjab Kings",
         "why": "Hard-hitting batting capable of massive totals. Shikhar Dhawan's experience plus explosive overseas players. They win when their batters go on a rampage and bowlers execute death overs.",
         "strength": "Power-hitting, experienced overseas players, boundary-clearing ability",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/punjab-kings/squad
+        "squad": ["Priyansh Arya", "Azmatullah Omarzai", "Xavier Bartlett", "Harpreet Brar"],
     },
     "SRH": {
         "name": "Sunrisers Hyderabad",
         "why": "2016 champions and 2024 finalists. Strong bowling unit (Bhuvneshwar Kumar, Pat Cummins) and aggressive middle order. They win with disciplined bowling and quickfire innings.",
         "strength": "Bowling depth, death-over execution, middle-order firepower",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/sunrisers-hyderabad/squad
+        "squad": ["RS Ambrish", "Zeeshan Ansari", "Salil Arora", "Brydon Carse"],
     },
     "LSG": {
         "name": "Lucknow Super Giants",
         "why": "Strong since debut (2022). KL Rahul's consistency, quality overseas signings, and a balanced bowling attack. They win with solid top-order contributions and death bowling.",
         "strength": "Top-order stability, overseas quality, balanced attack",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/lucknow-super-giants/squad
+        "squad": ["Ayush Badoni", "Matthew Breetzke", "Mukul Choudhary", "Wanindu Hasaranga"],
     },
     "GT": {
         "name": "Gujarat Titans",
         "why": "2022 champions and 2023 finalists in just their second year. Hardik Pandya's leadership, Rashid Khan's spin, and a well-rounded squad. They win with smart cricket and depth.",
         "strength": "Leadership, spin department, squad balance",
-        "squad": [],  # Populate from https://www.iplt20.com/teams/gujarat-titans/squad
+        "squad": ["Arshad Khan", "Tom Banton", "Gurnoor Brar", "Jos Buttler"],
     },
 }
 
