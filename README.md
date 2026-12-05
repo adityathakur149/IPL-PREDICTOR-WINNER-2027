@@ -1,4 +1,4 @@
-# IPL 2027 Winner Predictor
+# CricCast
 
 An end-to-end IPL match outcome and title-odds predictor. Downloads real IPL data from Cricsheet, builds leakage-safe pre-match features, trains a weighted ensemble of six ML models with season-aware walk-forward validation, simulates the IPL 2027 season via Monte Carlo, and explores results through a Streamlit dashboard.
 
